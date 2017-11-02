@@ -1,4 +1,4 @@
-# Welcome to the SeleniumComplete!
+Welcome to the SeleniumComplete!
 
 1. Selenium Web Driver
 2. JUnit
