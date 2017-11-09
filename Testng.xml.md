@@ -57,7 +57,7 @@ You can also specify groups and methods to be included and excluded:
 
 You can also define new groups inside testng.xml and specify additional details in attributes, such as whether to run the tests in parallel, how many threads to use, whether you are running JUnit tests, etc... 
 
-### preserve-order attribute
+### Preserve-order attribute
 By default, TestNG will run your tests in the order they are found in the XML file. If you want the classes and methods listed in this file to be run in an unpredictible order, set the preserve-order attribute to false
 
     `<test name="Regression1" preserve-order="false">`
