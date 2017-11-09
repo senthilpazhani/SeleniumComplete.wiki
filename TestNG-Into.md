@@ -42,7 +42,7 @@ Configuration information for a TestNG class:
 
    **Properties**:
    1. **value**: An array of classes that extend org.testng.ITestNGListener.
-**@Parameters**: Describes how to pass parameters to a @Test method.
+* **@Parameters**: Describes how to pass parameters to a @Test method.
 
    **Properties**:
    1. **value**: The list of variables used to fill the parameters of this method.
