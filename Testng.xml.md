@@ -1,7 +1,11 @@
 You can invoke TestNG in several different ways:
 * With a testng.xml file
 * With ant
-* From the command line
+* From the command line 
+> Assuming that you have TestNG in your class path, the simplest way to invoke TestNG is as follows:
+> 
+>java org.testng.TestNG testng1.xml [testng2.xml testng3.xml ...]
+
 
 # Format of testng.xml
 Here is an example testng.xml file:
