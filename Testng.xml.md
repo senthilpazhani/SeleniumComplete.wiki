@@ -24,8 +24,8 @@ Here is an example testng.xml file:
 
 ### Package
 You can specify **package names** instead of class names:
-<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
- 
+
+    `<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" > 
     `<suite name="Suite1" verbose="1" >`
       `<test name="Regression1"   >`
         `<packages>`
@@ -38,6 +38,7 @@ In this example, TestNG will look at all the classes in the package test.sample 
 
 ### Group
 You can also specify groups and methods to be included and excluded:
+
     `<test name="Regression1">`
       `<groups>`
         `<run>`
@@ -58,6 +59,7 @@ You can also define new groups inside testng.xml and specify additional details 
 
 ### preserve-order attribute
 By default, TestNG will run your tests in the order they are found in the XML file. If you want the classes and methods listed in this file to be run in an unpredictible order, set the preserve-order attribute to false
+
     `<test name="Regression1" preserve-order="false">`
       `<classes>`
         `<class name="test.Test1">`
