@@ -26,11 +26,11 @@ Configuration information for a TestNG class:
 * **@AfterMethod**: The annotated method will be run **after each test method**.
 ### Properties:
 * - **alwaysRun:**For before methods (beforeSuite, beforeTest, beforeTestClass and beforeTestMethod, but not beforeGroups): If set to true, this configuration method will be run regardless of what groups it belongs to. For after methods (afterSuite, afterClass, ...): If set to true, this configuration method will be run even if one or more methods invoked previously failed or was skipped.
-* - **dependsOnGroups**: The list of groups this method depends on
-* - **dependsOnMethods**: The list of methods this method depends on
-* - **enabled**: Whether methods on this class/method are enabled
-* - **groups**: The list of groups this class/method belongs to
-* - **inheritGroups**: If true, this method will belong to groups specified in the @Test annotation at the class level
+- **dependsOnGroups**: The list of groups this method depends on
+- **dependsOnMethods**: The list of methods this method depends on
+- **enabled**: Whether methods on this class/method are enabled
+- **groups**: The list of groups this class/method belongs to
+- **inheritGroups**: If true, this method will belong to groups specified in the @Test annotation at the class level
 
 * **@DataProvider**: Marks a method as supplying data for a test method. The annotated method must return an Object[][] where each Object[] can be assigned the parameter list of the test method. The @Test method that wants to receive data from this DataProvider needs to use a dataProvider name equals to the name of this annotation.
 ### Properties:
