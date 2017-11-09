@@ -71,4 +71,96 @@ You could use the following testng.xml to launch only the Windows methods:
       `</classes>`
     `</test>`
 
+# `exclude` or `include` individual methods
+You can also `exclude` or `include` individual methods:
+
+    `<test name="Test1">`
+      `<classes>`
+        `<class name="example1.Test1">`
+          `<methods>`
+            `<include name=".*enabledTestMethod.*"/>`
+            `<exclude name=".*brokenTestMethod.*"/>`
+          `</methods>`
+         `</class>`
+      `</classes>`
+    `</test>`
+
+This can come in handy to deactivate a single method without having to recompile anything, but I don't recommend using this technique too much since it makes your testing framework likely to break if you start refactoring your Java code (the regular expressions used in the tags might not match your methods any more).
+
+# Groups of groups
+Groups can also include other groups. These groups are called "`MetaGroups`".  
+
+For example, you might want to define a group "`all`" that includes "`checkintest`" and "`functest`".  "`functest`" itself will contain the groups "`windows`" and "`linux`" while "`checkintest`" will only contain "`windows`".  Here is how you would define this in your property file:
+
+    `<test name="Regression1">`
+      `<groups>`
+        `<define name="functest">`
+          `<include name="windows"/>`
+          `<include name="linux"/>`
+        `</define>`
+        `<define name="all">`
+          `<include name="functest"/>`
+          `<include name="checkintest"/>`
+        `</define>`
+          `<run>`
+          `<include name="all"/>`
+        `</run>`
+      `</groups>`
+      `<classes>`
+        `<class name="test.sample.Test1"/>`
+      `</classes>`
+    `</test>`
+
+# Exclusion groups
+TestNG allows you to include groups as well as exclude them.
+
+For example, it is quite usual to have tests that temporarily break because of a recent change, and you don't have time to fix the breakage yet. However, you do want to have clean runs of your functional tests, so you need to deactivate these tests but keep in mind they will need to be reactivated.
+
+A simple way to solve this problem is to create a group called "`broken`" and make these test methods belong to it.  For example, in the above example, I know that `testMethod2()` is now broken so I want to disable it:
+
+    `@Test(groups = {"checkintest", "broken"} )`
+    `public void testMethod2() {`
+    `}`
+
+All I need to do now is to exclude this group from the run:
+
+    `<test name="Simple example">`
+      `<groups>`
+        `<run>`
+          `<include name="checkintest"/>`
+          `<exclude name="broken"/>`
+        `</run>`
+      `</groups>`
+      `<classes>`
+        `<class name="example1.Test1"/>`
+      `</classes>`
+    `</test>`
+
+This way, I will get a clean test run while keeping track of what tests are broken and need to be fixed later.
+
+> Note:  you can also disable tests on an individual basis by using the "enabled" property available on both @Test and @Before/After annotations.
+
+# Partial groups
+You can define groups at the class level and then add groups at the method level:
+
+    `@Test(groups = { "checkin-test" })`
+    `public class All {`
+      `@Test(groups = { "func-test" )`
+      `public void method1() { ... }`
+       `public void method2() { ... }`
+    `}`
+
+In this class, `method2()` is part of the group "`checkin-test`", which is defined at the class level, while `method1()` belongs to both "`checkin-test`" and "`func-test`".
+
+
+
+
+
+
+
+
+
+
+
+
 
